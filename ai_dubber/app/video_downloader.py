@@ -1,20 +1,30 @@
+from pathlib import Path
+
 import yt_dlp
-import os
 
-def download_youtube_video(url, output_folder="ai_dubber/data/uploads"):
 
-    os.makedirs(output_folder, exist_ok=True)
+def download_youtube_video(url, output_path):
+    """Download a YouTube video to the specified output_path and return its Path."""
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
 
+    target_format = output_path.suffix.lstrip(".").lower() or "mp4"
     ydl_opts = {
         "format": "bestvideo+bestaudio/best",
-        "outtmpl": os.path.join(output_folder, "%(title)s.%(ext)s"),
-        "merge_output_format": "mp4"
+        "outtmpl": f"{output_path.with_suffix('')}.%(ext)s",
+        "merge_output_format": target_format,
     }
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(url, download=True)
-        video_path = ydl.prepare_filename(info)
+        requested = info.get("requested_downloads") if isinstance(info, dict) else None
+        if requested and requested[0].get("filepath"):
+            downloaded_path = Path(requested[0]["filepath"])
+        else:
+            downloaded_path = Path(ydl.prepare_filename(info))
 
-    print("Video downloaded at:", video_path)
+    expected_merged = output_path.with_suffix(f".{target_format}")
+    final_path = expected_merged if expected_merged.exists() else downloaded_path
 
-    return video_path
+    print("Video downloaded at:", final_path)
+    return final_path

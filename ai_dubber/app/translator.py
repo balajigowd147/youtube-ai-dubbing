@@ -1,12 +1,22 @@
 from transformers import MarianMTModel, MarianTokenizer
 
-model_name = "Helsinki-NLP/opus-mt-hi-en"
-
-tokenizer = MarianTokenizer.from_pretrained(model_name)
-model = MarianMTModel.from_pretrained(model_name)
+_models = {}
 
 
-def translate_text(text):
+def _get_translator(model_name="Helsinki-NLP/opus-mt-hi-en"):
+    """Return a cached (tokenizer, model) pair for the specified model_name."""
+    if model_name not in _models:
+        tokenizer = MarianTokenizer.from_pretrained(model_name)
+        model = MarianMTModel.from_pretrained(model_name)
+        _models[model_name] = (tokenizer, model)
+    return _models[model_name]
+
+
+def translate_text(text, model_name="Helsinki-NLP/opus-mt-hi-en"):
+    if not text or not text.strip():
+        return text
+
+    tokenizer, model = _get_translator(model_name)
 
     chunk_size = 400
     words = text.split()
