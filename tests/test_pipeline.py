@@ -1,13 +1,13 @@
-import pytest
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
+
 from ai_dubber.app.pipeline import process_video
 
 
 def test_process_video_whisper_mode():
     with patch("ai_dubber.app.pipeline.download_youtube_video") as mock_download, \
-         patch("ai_dubber.app.pipeline.extract_audio") as mock_extract, \
+         patch("ai_dubber.app.pipeline.extract_audio"), \
          patch("ai_dubber.app.pipeline.audio_to_text") as mock_audio_to_text, \
-         patch("ai_dubber.app.pipeline.text_to_speech") as mock_tts, \
+         patch("ai_dubber.app.pipeline.text_to_speech"), \
          patch("ai_dubber.app.pipeline.merge_audio_video") as mock_merge:
         
         mock_download.return_value = "source.mp4"
@@ -21,10 +21,10 @@ def test_process_video_whisper_mode():
 
 def test_process_video_marian_mode():
     with patch("ai_dubber.app.pipeline.download_youtube_video") as mock_download, \
-         patch("ai_dubber.app.pipeline.extract_audio") as mock_extract, \
+         patch("ai_dubber.app.pipeline.extract_audio"), \
          patch("ai_dubber.app.pipeline.audio_to_text") as mock_audio_to_text, \
          patch("ai_dubber.app.pipeline.translate_text") as mock_translate, \
-         patch("ai_dubber.app.pipeline.text_to_speech") as mock_tts, \
+         patch("ai_dubber.app.pipeline.text_to_speech"), \
          patch("ai_dubber.app.pipeline.merge_audio_video") as mock_merge:
         
         mock_download.return_value = "source.mp4"

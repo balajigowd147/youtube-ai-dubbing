@@ -1,8 +1,10 @@
+from unittest.mock import patch
+
 import pytest
-from unittest.mock import patch, MagicMock
-from ai_dubber.app.translator import translate_text
+
 from ai_dubber.app.pipeline import process_video
-from ai_dubber.main import validate_url, main
+from ai_dubber.app.translator import translate_text
+from ai_dubber.main import main, validate_url
 
 
 def test_translate_text_empty():
@@ -21,7 +23,7 @@ def test_validate_url_invalid():
 
 def test_process_video_invalid_translator_mode():
     with patch("ai_dubber.app.pipeline.download_youtube_video") as mock_download, \
-         patch("ai_dubber.app.pipeline.extract_audio") as mock_extract:
+         patch("ai_dubber.app.pipeline.extract_audio"):
         
         mock_download.return_value = "dummy_video.mp4"
         
@@ -30,6 +32,5 @@ def test_process_video_invalid_translator_mode():
 
 
 def test_main_argparse_error():
-    with patch("sys.argv", ["main.py"]):
-        with pytest.raises(SystemExit):
-            main()
+    with patch("sys.argv", ["main.py"]), pytest.raises(SystemExit):
+        main()

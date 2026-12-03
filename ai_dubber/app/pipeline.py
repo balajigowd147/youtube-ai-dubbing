@@ -1,13 +1,13 @@
+import re
 from datetime import datetime
 from pathlib import Path
-import re
 from urllib.parse import parse_qs, urlparse
 
 from .audio_extractor import extract_audio
 from .merge_audio_video import merge_audio_video
 from .speech_to_text import audio_to_text
-from .translator import translate_text
 from .text_to_speech import text_to_speech
+from .translator import translate_text
 from .video_downloader import download_youtube_video
 
 DEFAULT_JOBS_DIR = Path(__file__).resolve().parent.parent / "data" / "jobs"

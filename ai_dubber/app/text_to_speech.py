@@ -1,7 +1,7 @@
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 
 from gtts import gTTS
 from pydub import AudioSegment
@@ -108,10 +108,10 @@ def text_to_speech(segments, output_path, total_duration=None, video_path=None):
         total_duration = get_media_duration(video_path)
 
     max_end_ms = max(
-        (int(round(seg["end"] * 1000)) for seg in segments),
+        (round(seg["end"] * 1000) for seg in segments),
         default=0,
     )
-    duration_ms = int(round(total_duration * 1000)) if total_duration is not None else 0
+    duration_ms = round(total_duration * 1000) if total_duration is not None else 0
     total_ms = max(max_end_ms, duration_ms)
 
     aligned = AudioSegment.silent(
@@ -126,8 +126,8 @@ def text_to_speech(segments, output_path, total_duration=None, video_path=None):
             if not text:
                 continue
 
-            start_ms = max(0, int(round(seg["start"] * 1000)))
-            end_ms = max(start_ms, int(round(seg["end"] * 1000)))
+            start_ms = max(0, round(seg["start"] * 1000))
+            end_ms = max(start_ms, round(seg["end"] * 1000))
             target_ms = end_ms - start_ms
             if target_ms <= 0:
                 continue

@@ -1,5 +1,5 @@
-import pytest
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
+
 from ai_dubber.app.text_to_speech import get_media_duration, text_to_speech
 
 
