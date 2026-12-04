@@ -48,7 +48,7 @@ def main():
 
         print("Process completed successfully!")
         print("Output saved at:", result)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)
 
