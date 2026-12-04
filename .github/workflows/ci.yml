@@ -30,5 +30,4 @@ jobs:
         ruff check .
 
     - name: Run Pytest
-      run: |
-        pytest
+      run: python -m pytest
