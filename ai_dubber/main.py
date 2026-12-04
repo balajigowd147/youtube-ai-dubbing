@@ -1,6 +1,8 @@
 import argparse
 import sys
 from urllib.parse import urlparse
+import subprocess 
+from yt_dlp.utils import DownloadError
 
 from ai_dubber.app.pipeline import process_video
 
@@ -48,7 +50,7 @@ def main():
 
         print("Process completed successfully!")
         print("Output saved at:", result)
-    except Exception as e:  # noqa: BLE001
+    except (ValueError, RuntimeError, OSError, subprocess.SubprocessError, DownloadError) as e:
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)
 
