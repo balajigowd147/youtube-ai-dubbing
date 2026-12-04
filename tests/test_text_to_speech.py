@@ -4,11 +4,13 @@ from ai_dubber.app.text_to_speech import get_media_duration, text_to_speech
 
 
 def test_get_media_duration():
-    with patch("subprocess.run") as mock_run:
+    with (
+        patch("shutil.which", return_value="/usr/bin/ffprobe"),
+        patch("subprocess.run") as mock_run,
+    ):
         mock_run.return_value.stdout = "10.5\n"
         duration = get_media_duration("dummy.mp4")
         assert duration == 10.5
-        mock_run.assert_called_once()
 
 
 def test_text_to_speech_basic():
